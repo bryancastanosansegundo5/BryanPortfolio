@@ -16,7 +16,7 @@ for (const viewport of [
 
     await expect(page.getByRole('heading', { name: /Bryan Castaño/ })).toBeVisible()
     await expect(page.getByText('Inteligencia Artificial y Big Data', { exact: false }).first()).toBeAttached()
-    await expect(page.locator('.project-card')).toHaveCount(4)
+    await expect(page.locator('.project-card')).toHaveCount(6)
     await expect(page.locator('.project-card').nth(2)).toContainText('MySQL')
     await expect(page.locator('.project-card').nth(3)).toContainText('Spring AI')
     await expect(page.locator('#inicio').getByRole('link', { name: /Descargar CV/ })).toHaveAttribute('href', /\.pdf(?:\?|$)/)
@@ -68,4 +68,29 @@ test('project hover responds with motion and an accent edge', async ({ page }) =
   await expect(project).toHaveCSS('border-top-color', 'rgb(217, 149, 120)')
   await expect(project).not.toHaveCSS('transform', 'none')
   await expect(project).not.toHaveCSS('box-shadow', 'none')
+})
+
+test('language selector translates the portfolio and switches back', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Switch to English' }).click()
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en')
+  await expect(page.getByRole('heading', { name: 'Selected work' })).toBeAttached()
+  await expect(page.getByRole('heading', { name: 'Development with artificial intelligence' })).toBeAttached()
+  await expect(page.getByText('Desktop application')).toBeAttached()
+  await expect(page.getByRole('link', { name: /Download CV \(Spanish\)/ }).first()).toBeAttached()
+  await page.getByRole('button', { name: 'Open menu' }).click()
+  await expect(page.getByRole('navigation', { name: 'Mobile navigation' })).toContainText('Education')
+  await page.getByRole('button', { name: 'Cambiar a español' }).click()
+  await expect(page.locator('html')).toHaveAttribute('lang', 'es')
+  await expect(page.getByRole('heading', { name: 'Trabajo seleccionado' })).toBeAttached()
+})
+
+test('private projects do not expose repository links', async ({ page }) => {
+  await page.goto('/')
+  const artist = page.locator('.project-card').filter({ has: page.getByRole('heading', { name: 'Esaú Donado' }) })
+  const device = page.locator('.project-card').filter({ has: page.getByRole('heading', { name: 'Nexo Device Hub' }) })
+  await expect(artist.getByRole('link', { name: /Ver proyecto/ })).toHaveAttribute('href', 'https://esau-donado-artist.vercel.app/')
+  await expect(artist.getByRole('link', { name: /Código/ })).toHaveCount(0)
+  await expect(device.locator('a')).toHaveCount(0)
 })

@@ -2,6 +2,8 @@ import visor from './assets/images/ZonasTrabajo.webp'
 import soldaduras from './assets/images/SoldadurasAGT.webp'
 import pesapp from './assets/images/PesApp.webp'
 import bc from './assets/images/BCcomponentes.webp'
+import esau from './assets/images/EsauDonado.webp'
+import deviceHub from './assets/images/DeviceHub.png'
 
 export const projects = [
   {
@@ -38,6 +40,21 @@ export const projects = [
     stack: ['React', 'Java', 'Spring Boot', 'MySQL', 'Spring AI', 'GSAP', 'WebSocket'],
     live: 'https://b-ccomponentes-front.vercel.app/',
     repo: 'https://github.com/bryancastanosansegundo5/BCcomponentesFront',
+  },
+  {
+    name: 'Esaú Donado',
+    type: 'Portfolio de artista',
+    description: 'Portfolio bilingüe para un artista visual, con galería de obras, filtros y una experiencia de navegación cuidada.',
+    image: esau,
+    stack: ['Astro', 'Tailwind CSS', 'GSAP'],
+    live: 'https://esau-donado-artist.vercel.app/',
+  },
+  {
+    name: 'Nexo Device Hub',
+    type: 'Aplicación de escritorio',
+    description: 'Prototipo de escritorio para reunir periféricos, gestionar perfiles locales y consultar el estado de los dispositivos desde un único panel.',
+    image: deviceHub,
+    stack: ['C#', 'WPF', '.NET'],
   },
 ]
 
@@ -110,7 +127,7 @@ export const education = [
 ]
 
 export const toolGroups = [
-  ['Frontend', 'React', 'JavaScript', 'Astro', 'HTML', 'CSS', 'Tailwind CSS', 'GSAP'],
+  ['Frontend', 'React', 'JavaScript', 'Astro', 'HTML', 'CSS', 'Tailwind CSS'],
   ['Backend y datos', 'Java', 'Spring Boot', 'Node.js', 'PHP', 'SQL Server', 'MySQL', 'APIs REST'],
-  ['Herramientas', 'Git', 'Vercel', 'WordPress', 'VB.NET', 'Crystal Reports'],
+  ['Herramientas', 'Git', 'Vercel', 'WordPress', 'VB.NET', 'SAP Crystal Reports'],
 ]

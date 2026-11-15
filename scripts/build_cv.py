@@ -135,6 +135,7 @@ def build():
         c,
         "Desarrollador full stack con experiencia en aplicaciones web, ERP e integraciones. "
         "Combino desarrollo frontend y backend con una visión práctica del negocio. "
+        "Integro agentes de IA en el desarrollo, con instrucciones de proyecto, pruebas automatizadas y validación funcional. "
         "Actualmente amplío mi formación en Inteligencia Artificial y Big Data.",
         MAIN_X, main_y, MAIN_W, size=9.2, leading=14.5,
     )
