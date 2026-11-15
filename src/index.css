@@ -28,14 +28,15 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--color-accent); 
 .hero-orbit { background: radial-gradient(ellipse 48% 55% at 78% 44%, rgba(124, 61, 48, .21), transparent 74%); }
 .hero-layout { display: grid; grid-template-areas: "title" "portrait" "details"; gap: 1.75rem; align-items: center; }
 .hero-title { grid-area: title; }
-.hero-picture { grid-area: portrait; width: min(58vw, 260px); justify-self: center; }
+.hero-picture { position: relative; grid-area: portrait; width: min(58vw, 260px); justify-self: center; }
 .hero-details { grid-area: details; }
 .hero-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
 .hero-actions a { justify-content: center; white-space: nowrap; }
 .hero-actions a:first-child { grid-column: 1 / -1; }
-.portrait-frame { border: 2px solid var(--color-accent); border-radius: 50%; background: var(--color-panel); }
-.portrait-frame::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 -7px var(--color-accent); pointer-events: none; }
-.portrait-availability { position: absolute; right: 0; bottom: 0; left: 0; padding: 2.2rem .5rem 1.4rem; background: linear-gradient(transparent, rgba(23,19,19,.92) 55%); color: var(--color-cream); font-size: clamp(.6rem, 1.4vw, .75rem); font-weight: 700; letter-spacing: .1em; text-align: center; text-transform: uppercase; }
+.portrait-frame { border-radius: 50%; }
+.hero-photo { -webkit-mask-image: radial-gradient(circle closest-side, #000 58%, transparent 100%); mask-image: radial-gradient(circle closest-side, #000 58%, transparent 100%); }
+.portrait-availability { position: absolute; inset: 0; width: 100%; height: 100%; fill: var(--color-ink); font-family: var(--font-sans); font-size: 5px; font-weight: 700; letter-spacing: .45px; pointer-events: none; }
+.portrait-availability--text { top: 2px; }
 .action-primary { transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease, background-color .35s ease; }
 .action-secondary { background-image: linear-gradient(rgba(217,149,120,.13), rgba(217,149,120,.13)); background-position: bottom; background-repeat: no-repeat; background-size: 100% 0; transition: background-size .35s cubic-bezier(.2,.8,.2,1), border-color .35s ease, color .35s ease, transform .35s ease; }
 .text-link { position: relative; transition: color .25s ease; }
@@ -70,8 +71,15 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--color-accent); 
 .project-visual:focus-visible { border-color: var(--color-accent); box-shadow: 0 0 24px rgba(217,149,120,.16); }
 .project-visual:focus-visible::after { transform: scaleX(1); }
 .more-project:focus-visible { background-size: 100% 100%; color: var(--color-accent); }
+@media (max-width: 1023px) {
+  .hero-title h1 { font-size: clamp(2rem, 10.5vw, 6.5rem); white-space: nowrap; }
+  .hero-title h1 > span { display: inline-block; }
+  .hero-title h1 > span:first-child { margin-right: .18em; }
+  .hero-title h1 > span:last-child { padding-right: .1em; }
+}
 @media (min-width: 640px) {
   .hero-picture { width: min(48vw, 350px); }
+  .portrait-availability--text { top: 10px; }
   .hero-actions { display: flex; flex-wrap: wrap; }
   .hero-actions a:first-child { grid-column: auto; }
 }

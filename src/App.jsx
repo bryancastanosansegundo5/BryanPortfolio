@@ -93,7 +93,19 @@ function App() {
             </div>
             <div className="hero-after hero-picture">
               <div className="portrait-frame relative aspect-square overflow-hidden">
-                <img className="hero-photo h-full w-full object-cover object-center" src={portrait} alt={t("Retrato de Bryan Castaño")} fetchPriority="high" /><span className="portrait-availability">{t("Disponible")}</span>
+                <img className="hero-photo h-full w-full object-cover object-center" src={portrait} alt={t("Retrato de Bryan Castaño")} fetchPriority="high" />
+                <svg className="portrait-availability" viewBox="0 0 100 100" aria-hidden="true">
+                  <defs>
+                    <filter id="availability-soft-edge" x="-20%" y="-20%" width="140%" height="140%">
+                      <feGaussianBlur stdDeviation="4" />
+                    </filter>
+                  </defs>
+                  <path d="M -8 32 C -8 108 108 108 108 32 L 108 115 L -8 115 Z" fill="var(--color-accent)" filter="url(#availability-soft-edge)" />
+                </svg>
+                <svg className="portrait-availability portrait-availability--text" viewBox="0 0 100 100" role="img" aria-label="Open to work" lang="en">
+                  <defs><path id="availability-arc" d="M 8 52 A 42 42 0 0 0 92 52" /></defs>
+                  <text aria-hidden="true"><textPath href="#availability-arc" startOffset="50%" textAnchor="middle" dominantBaseline="central">OPEN TO WORK</textPath></text>
+                </svg>
               </div>
             </div>
             <div className="hero-details relative z-10">

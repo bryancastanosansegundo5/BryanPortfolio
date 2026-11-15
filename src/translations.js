@@ -13,7 +13,6 @@ export const english = {
   "Hablemos": "Contact",
   "DESARROLLADOR FULL STACK · ESPAÑA": "FULL STACK DEVELOPER · SPAIN",
   "Retrato de Bryan Castaño": "Portrait of Bryan Castaño",
-  "Disponible": "Open to work",
   "Diseño y desarrollo soluciones digitales que funcionan de verdad, del dato a la interfaz.": "I design and develop digital solutions that work, from data to interface.",
   "Ver proyectos": "View projects",
   "Descargar CV": "Download CV (Spanish)",

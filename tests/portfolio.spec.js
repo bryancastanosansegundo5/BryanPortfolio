@@ -15,6 +15,13 @@ for (const viewport of [
     await page.goto('/')
 
     await expect(page.getByRole('heading', { name: /Bryan Castaño/ })).toBeVisible()
+    if (viewport.width < 1024) {
+      const name = page.locator('.hero-title h1 > span')
+      const first = await name.nth(0).boundingBox()
+      const second = await name.nth(1).boundingBox()
+      expect(Math.abs(first.y - second.y)).toBeLessThan(2)
+      expect(second.x + second.width).toBeLessThanOrEqual(viewport.width)
+    }
     await expect(page.getByText('Inteligencia Artificial y Big Data', { exact: false }).first()).toBeAttached()
     await expect(page.locator('.project-card')).toHaveCount(6)
     await expect(page.locator('.project-card').nth(2)).toContainText('MySQL')
