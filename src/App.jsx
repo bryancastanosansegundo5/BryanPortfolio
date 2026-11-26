@@ -3,12 +3,13 @@ import { english } from './translations'
 import { useGSAP } from '@gsap/react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { ScrollToPlugin } from 'gsap/ScrollToPlugin'
 import portrait from './assets/bryan-portrait-natural.webp'
 import cv from './assets/Curriculum Vitae - Bryan Castano San Segundo.pdf'
 import { projects, moreProjects, experience, earlier, education, toolGroups } from './portfolioData'
 import './index.css'
 
-gsap.registerPlugin(useGSAP, ScrollTrigger)
+gsap.registerPlugin(useGSAP, ScrollTrigger, ScrollToPlugin)
 
 function Arrow({ diagonal = false }) {
   return <span aria-hidden="true" className={`inline-block transition-transform duration-300 ${diagonal ? 'group-hover:translate-x-1 group-hover:-translate-y-1' : 'group-hover:translate-x-1'}`}>{diagonal ? '↗' : '→'}</span>
@@ -68,6 +69,61 @@ function App() {
     })
   }, { scope: root })
 
+  // Capítulos como paneles por capas (demo «Layered pinning» de GSAP, sin bucle): cada capítulo se fija
+  // al llegar a su final (o a su inicio si cabe en pantalla) y el siguiente lo tapa por completo.
+  // El scroll encaja en el inicio de cada capítulo; dentro de los largos se puede leer con libertad.
+  useGSAP(() => {
+    const mm = gsap.matchMedia()
+    mm.add('(min-width: 768px) and (prefers-reduced-motion: no-preference)', () => {
+      const chapters = gsap.utils.toArray('.chapter')
+      const stops = chapters.map((chapter) => ScrollTrigger.create({ trigger: chapter, start: 'top top', end: 'bottom bottom' }))
+      chapters.slice(0, -1).forEach((chapter) => {
+        ScrollTrigger.create({
+          trigger: chapter,
+          start: () => (chapter.offsetHeight > window.innerHeight ? 'bottom bottom' : 'top top'),
+          pin: true,
+          pinSpacing: false,
+          invalidateOnRefresh: true,
+        })
+      })
+      ScrollTrigger.create({
+        snap: {
+          snapTo: (progress) => {
+            const max = ScrollTrigger.maxScroll(window)
+            const scroll = progress * max
+            const points = [0, max, ...stops.flatMap((stop) => [stop.start, stop.end])]
+            const nearest = gsap.utils.snap(points, scroll)
+            return Math.abs(nearest - scroll) < window.innerHeight * 0.3 ? nearest / max : progress
+          },
+          duration: { min: 0.3, max: 0.8 },
+          delay: 0.08,
+          ease: 'power2.inOut',
+        },
+      })
+    })
+    return () => mm.revert()
+  }, { scope: root })
+
+  // Enlaces internos con desplazamiento animado. «#inicio» lleva hasta arriba del todo (header incluido).
+  // Se mide el pin-spacer de los capítulos fijados porque el propio capítulo puede estar en position: fixed.
+  useGSAP((context, contextSafe) => {
+    const onClick = contextSafe((event) => {
+      const link = event.target.closest('a[href^="#"]')
+      const hash = link?.getAttribute('href')
+      const target = hash && hash !== '#' && document.querySelector(hash)
+      if (!target) return
+      event.preventDefault()
+      const anchor = target.parentElement.classList.contains('pin-spacer') ? target.parentElement : target
+      const y = hash === '#inicio' ? 0 : anchor.getBoundingClientRect().top + window.scrollY
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      const duration = reduced ? 0 : gsap.utils.clamp(0.6, 1.4, Math.abs(y - window.scrollY) / 3000)
+      gsap.to(window, { scrollTo: { y, autoKill: true }, duration, ease: 'power3.inOut', overwrite: true })
+      if (hash !== '#inicio') history.pushState(null, '', hash)
+    })
+    root.current.addEventListener('click', onClick)
+    return () => root.current?.removeEventListener('click', onClick)
+  }, { scope: root })
+
   // Botón de volver arriba: aparece cuando el header sale de la pantalla.
   useGSAP((context, contextSafe) => {
     gsap.set('.back-to-top', { autoAlpha: 0, y: 16 })
@@ -107,7 +163,7 @@ function App() {
       </header>
 
       <main id="contenido">
-        <section id="inicio" className="hero relative isolate pb-12 pt-10 sm:pb-16 sm:pt-14 lg:pb-20 lg:pt-20">
+        <section id="inicio" className="chapter hero relative isolate pb-12 pt-10 sm:pb-16 sm:pt-14 lg:pb-20 lg:pt-20">
           <div className="hero-orbit pointer-events-none absolute inset-0 -z-10" />
           <div className="shell hero-layout">
             <div className="hero-title relative z-10">
@@ -136,7 +192,8 @@ function App() {
           </div>
         </section>
 
-        <section id="proyectos" className="shell scroll-mt-20 pb-28 pt-14 md:pb-40 md:pt-20">
+        <section id="proyectos" className="chapter scroll-mt-20 pb-28 pt-14 md:pb-40 md:pt-20">
+          <div className="shell">
           <SectionHeading number="01" title={t("Trabajo seleccionado")} />
           <div className="mt-12 grid gap-x-8 gap-y-20 md:mt-20 md:grid-cols-2">
             {projects.map((project) => {
@@ -165,9 +222,10 @@ function App() {
             <div className="mb-9 flex flex-wrap items-end justify-between gap-5"><h3 className="font-display text-3xl tracking-tight sm:text-4xl">{t("Más proyectos y experimentos")}</h3><a className="text-link group text-sm font-semibold text-accent" href="https://github.com/bryancastanosansegundo5" target="_blank" rel="noreferrer">{t("Ver GitHub")} <Arrow diagonal /></a></div>
             <div>{moreProjects.map(([name, type, url]) => <a key={name} className="more-project group grid items-center gap-2 border-t border-line/70 py-4 sm:grid-cols-[1fr_1fr_auto] sm:gap-5" href={url} target="_blank" rel="noreferrer"><span className="font-display text-lg sm:text-xl">{t(name)}</span><span className="text-xs text-muted">{t(type)}</span><span className="more-project-arrow text-xl text-accent">↗</span></a>)}</div>
           </div>
+          </div>
         </section>
 
-        <section id="experiencia" className="scroll-mt-20 bg-panel/65 py-28 md:py-40">
+        <section id="experiencia" className="chapter scroll-mt-20 py-28 md:py-40">
           <div className="shell">
             <SectionHeading number="02" title={t("Experiencia")} />
             <div className="mt-16 lg:mt-24">{experience.map((job) => <article key={`${job.company}-${job.period}`} className="experience-row reveal grid gap-4 border-t border-line py-8 md:grid-cols-[0.75fr_1.35fr_1.8fr] md:gap-8 md:py-11">
@@ -179,15 +237,17 @@ function App() {
           </div>
         </section>
 
-        <section id="formacion" className="shell scroll-mt-20 py-28 md:py-40">
+        <section id="formacion" className="chapter scroll-mt-20 py-28 md:py-40">
+          <div className="shell">
           <SectionHeading number="03" title={t("Formación")} />
           <div className="mt-14 grid gap-4 lg:mt-20 lg:grid-cols-2">{education.map((item) => <article key={item.title} className={`reveal education-card flex min-h-52 flex-col justify-between border p-6 sm:p-8 ${item.current ? 'border-accent bg-accent text-ink' : 'border-line bg-panel/45'}`}>
             <div className="flex items-start justify-between gap-4"><span className={`text-xs font-medium ${item.current ? 'text-ink/70' : 'text-muted'}`}>{t(item.qualification)}</span>{item.current && <span className="h-2 w-2 rounded-full bg-ink" aria-label={t("En curso")} />}</div>
             <div><h3 className="mt-8 max-w-[20ch] font-display text-[clamp(1.6rem,3vw,2.5rem)] font-medium leading-[1.1] tracking-tight">{t(item.title)}</h3>{item.detail && <p className={`mt-3 text-xs ${item.current ? 'text-ink/70' : 'text-muted'}`}>{t(item.detail)}</p>}</div>
           </article>)}</div>
+          </div>
         </section>
 
-        <section id="sobre-mi" className="scroll-mt-20 border-y border-line bg-[#1e1818] py-28 md:py-40">
+        <section id="sobre-mi" className="chapter scroll-mt-20 py-28 md:py-40">
           <div className="shell">
             <SectionHeading number="04" title={t("Sobre mí")} />
             <div className="reveal mt-14 lg:mt-20 lg:ml-[40%]">
@@ -202,15 +262,17 @@ function App() {
           </div>
         </section>
 
-        <section id="contacto" className="shell scroll-mt-20 py-28 md:py-40">
+        <section id="contacto" className="chapter scroll-mt-20 py-28 md:py-40">
+          <div className="shell">
           <SectionHeading number="05" title={t("Contacto")} />
           <div className="reveal mt-12 lg:ml-[40%]">
             <div className="flex flex-col items-start gap-5"><a className="group break-all border-b border-accent pb-2 font-display text-xl text-accent sm:text-2xl" href="mailto:bryan.sanse@gmail.com">bryan.sanse@gmail.com <Arrow diagonal /></a><a className="group text-sm text-cream/80 hover:text-accent" href="tel:+34657423330">+34 657 423 330 <Arrow diagonal /></a></div>
           </div>
           <div className="reveal mt-28 flex flex-wrap items-center justify-between gap-6 border-t border-line pt-6 text-xs text-muted"><span>© {new Date().getFullYear()} Bryan Castaño San Segundo</span><div className="flex gap-6"><a className="hover:text-accent" href="https://www.linkedin.com/in/bryan-castaño-san-segundo/" target="_blank" rel="noreferrer">LinkedIn ↗</a><a className="hover:text-accent" href="https://github.com/bryancastanosansegundo5" target="_blank" rel="noreferrer">GitHub ↗</a></div></div>
+          </div>
         </section>
       </main>
-      <a href="#inicio" onClick={(event) => { event.preventDefault(); window.scrollTo({ top: 0 }) }} className="back-to-top group fixed bottom-5 right-5 z-40 inline-flex h-12 w-12 items-center justify-center overflow-hidden border border-line bg-ink/90 text-accent backdrop-blur transition-colors duration-300 hover:border-accent sm:bottom-8 sm:right-8" aria-label={t("Volver arriba")}>
+      <a href="#inicio" className="back-to-top group fixed bottom-5 right-5 z-40 inline-flex h-12 w-12 items-center justify-center overflow-hidden border border-line bg-ink/90 text-accent backdrop-blur transition-colors duration-300 hover:border-accent sm:bottom-8 sm:right-8" aria-label={t("Volver arriba")}>
         <span className="back-to-top-fill absolute inset-0 origin-bottom scale-y-0 bg-accent/15" aria-hidden="true" />
         <span className="relative text-lg leading-none transition-transform duration-300 group-hover:-translate-y-1" aria-hidden="true">↑</span>
       </a>
