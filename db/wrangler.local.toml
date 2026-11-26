@@ -1,0 +1,7 @@
+# Solo para crear las tablas en la D1 local (npm run db:local). No configura producción.
+name = "portfolio-local"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "DB"
+database_id = "DB"

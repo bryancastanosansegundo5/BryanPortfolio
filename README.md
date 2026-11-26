@@ -19,6 +19,35 @@ npm run test:e2e
 
 Las pruebas de navegador comprueban la página a 3840, 1440, 768, 430, 390 y 320 píxeles, la ausencia de desbordamiento horizontal, el enlace al CV, el menú móvil y la respuesta visual de los proyectos al pasar el ratón. Playwright necesita Chromium instalado con `npx playwright install chromium`.
 
+## Registro de visitas
+
+El panel está en `/admin` de la web de Cloudflare Pages. Las visitas se guardan en D1 mediante las funciones de `functions/`; la lógica compartida está en `server/`.
+
+Una visita se cuenta una vez por sesión de pestaña, tras 5 segundos con la página visible, alguna interacción y Cloudflare Turnstile. El servidor descarta además robots declarados y redes de centros de datos. Ningún filtro detecta todos los bots. Para excluir un navegador propio, abre la web con `?no-contar` (o `?contar` para volver a contarlo) en cada dominio.
+
+### Probarlo en local
+
+1. Crea `.env.local` con la clave de sitio de prueba de Turnstile, `VITE_TURNSTILE_SITE_KEY=1x00000000000000000000BB`.
+2. Crea `.dev.vars` con `ADMIN_PASSWORD` (aleatoria, mínimo 16 caracteres) y la clave secreta de prueba, `TURNSTILE_SECRET=1x0000000000000000000000000000000AA`.
+3. Ejecuta `npm run db:local` y `npm run dev:full`, y abre `http://127.0.0.1:8788/admin`.
+
+Con `npm run dev` la web funciona, pero no hay API ni panel con datos.
+
+### Configuración en producción
+
+| Dónde | Nombre | Valor |
+|---|---|---|
+| Turnstile | widget | Modo invisible, con los dos dominios del portfolio |
+| D1 | base de datos | Crearla y ejecutar en ella `db/schema.sql` |
+| Pages, enlace D1 | `DB` | La base anterior |
+| Pages, secretos | `ADMIN_PASSWORD`, `TURNSTILE_SECRET` | Contraseña aleatoria y clave secreta del widget |
+| Pages, variable | `ALLOWED_ORIGINS` | `https://bryan-portfolio-pi.vercel.app,https://bryancas.qzz.io` (dominios servidos por Vercel) |
+| Pages, compilación | `VITE_TURNSTILE_SITE_KEY` | Clave de sitio del widget |
+| Vercel, compilación | `VITE_TURNSTILE_SITE_KEY` | La misma clave de sitio |
+| Vercel, compilación | `VITE_VISIT_ENDPOINT` | `https://bryanportfolio.pages.dev/api/visit` |
+
+Sin `VITE_TURNSTILE_SITE_KEY` la web no registra nada. No subas `.env.local` ni `.dev.vars`.
+
 ## Contenido
 
 - Los proyectos, puestos, estudios y tecnologías se mantienen en `src/portfolioData.js`.

@@ -1,5 +1,6 @@
 export const english = {
   "Ir al contenido": "Skip to content",
+  "Registro de visitas sin cookies de seguimiento: fecha y hora, página, procedencia, país y tipo de dispositivo, conservados 12 meses. Para filtrar bots se usa": "Visit log without tracking cookies: date and time, page, referrer, country and device type, kept for 12 months. To filter out bots it uses",
   "Bryan Castaño, volver al inicio": "Bryan Castaño, back to top",
   "Navegación principal": "Main navigation",
   "Navegación móvil": "Mobile navigation",

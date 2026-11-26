@@ -7,6 +7,7 @@ import { ScrollToPlugin } from 'gsap/ScrollToPlugin'
 import portrait from './assets/bryan-portrait-natural.webp'
 import cv from './assets/Curriculum Vitae - Bryan Castano San Segundo.pdf'
 import { projects, moreProjects, experience, earlier, education, toolGroups } from './portfolioData'
+import { turnstileSiteKey } from './trackVisit'
 import './index.css'
 
 gsap.registerPlugin(useGSAP, ScrollTrigger, ScrollToPlugin)
@@ -269,6 +270,7 @@ function App() {
             <div className="flex flex-col items-start gap-5"><a className="group break-all border-b border-accent pb-2 font-display text-xl text-accent sm:text-2xl" href="mailto:bryan.sanse@gmail.com">bryan.sanse@gmail.com <Arrow diagonal /></a><a className="group text-sm text-cream/80 hover:text-accent" href="tel:+34657423330">+34 657 423 330 <Arrow diagonal /></a></div>
           </div>
           <div className="reveal mt-28 flex flex-wrap items-center justify-between gap-6 border-t border-line pt-6 text-xs text-muted"><span>© {new Date().getFullYear()} Bryan Castaño San Segundo</span><div className="flex gap-6"><a className="hover:text-accent" href="https://www.linkedin.com/in/bryan-castaño-san-segundo/" target="_blank" rel="noreferrer">LinkedIn ↗</a><a className="hover:text-accent" href="https://github.com/bryancastanosansegundo5" target="_blank" rel="noreferrer">GitHub ↗</a></div></div>
+          {turnstileSiteKey && <p className="mt-4 text-[11px] leading-relaxed text-muted">{t("Registro de visitas sin cookies de seguimiento: fecha y hora, página, procedencia, país y tipo de dispositivo, conservados 12 meses. Para filtrar bots se usa")} <a className="underline hover:text-accent" href="https://www.cloudflare.com/turnstile-privacy-policy/" target="_blank" rel="noreferrer">Cloudflare Turnstile</a>.</p>}
           </div>
         </section>
       </main>

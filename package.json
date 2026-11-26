@@ -8,7 +8,10 @@
     "build": "vite build",
     "lint": "eslint .",
     "test:e2e": "playwright test",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "node --test server/visitRules.test.js",
+    "db:local": "wrangler d1 execute DB --local --config db/wrangler.local.toml --persist-to .wrangler/state --file db/schema.sql",
+    "dev:full": "vite build && wrangler pages dev dist --d1 DB=DB --compatibility-date 2026-09-01 --persist-to .wrangler/state --ip 127.0.0.1 --port 8788"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",
@@ -28,6 +31,7 @@
     "eslint-plugin-react-refresh": "^0.4.19",
     "globals": "^16.0.0",
     "tailwindcss": "^4.3.3",
-    "vite": "^6.3.5"
+    "vite": "^6.3.5",
+    "wrangler": "^4.168.0"
   }
 }
