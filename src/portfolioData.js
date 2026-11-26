@@ -4,6 +4,7 @@ import pesapp from './assets/images/PesApp.webp'
 import bc from './assets/images/BCcomponentes.webp'
 import esau from './assets/images/EsauDonado.webp'
 import deviceHub from './assets/images/DeviceHub.png'
+import listaCompra from './assets/images/ListaCompra.webp'
 
 export const projects = [
   {
@@ -17,7 +18,7 @@ export const projects = [
   {
     name: 'AGT Soldaduras',
     type: 'Web corporativa',
-    description: 'Presencia digital para una empresa industrial, con una experiencia fluida y animaciones que acompañan el contenido.',
+    description: 'Web corporativa para una empresa industrial, con animaciones.',
     image: soldaduras,
     stack: ['React', 'Tailwind CSS', 'GSAP'],
     live: 'https://soldadurasagt.vercel.app/',
@@ -28,26 +29,36 @@ export const projects = [
     type: 'Aplicación full stack',
     description: 'Organización de entrenamientos, ejercicios y sesiones en una interfaz pensada para usarla a diario.',
     image: pesapp,
-    stack: ['React', 'Tailwind CSS', 'Java', 'Spring Boot', 'MySQL', 'WebSocket'],
+    stack: ['React', 'Tailwind CSS', 'Java', 'Spring Boot', 'MySQL'],
     live: 'https://pesapp.bryancas.com/',
     repo: 'https://github.com/bryancastanosansegundo5/PesAppFrontEnd',
+  },
+  {
+    name: 'Compra',
+    type: 'Aplicación full stack',
+    description: 'Listas de la compra compartidas, organizadas por tienda o habitación, con precios de supermercado y total por tienda.',
+    image: listaCompra,
+    stack: ['React', 'GSAP'],
+    live: 'https://compra.bryancas.qzz.io/',
+    repo: 'https://github.com/bryancastanosansegundo5/lista-compra',
   },
   {
     name: 'BCcomponentes',
     type: 'Comercio electrónico',
     description: 'Tienda online con gestión de productos y un asistente de IA integrado en la experiencia de compra.',
     image: bc,
-    stack: ['React', 'Java', 'Spring Boot', 'MySQL', 'Spring AI', 'GSAP', 'WebSocket'],
+    stack: ['React', 'Java', 'Spring Boot', 'MySQL', 'Spring AI', 'GSAP'],
     live: 'https://b-ccomponentes-front.vercel.app/',
     repo: 'https://github.com/bryancastanosansegundo5/BCcomponentesFront',
   },
   {
     name: 'Esaú Donado',
     type: 'Portfolio de artista',
-    description: 'Portfolio bilingüe para un artista visual, con galería de obras, filtros y una experiencia de navegación cuidada.',
+    description: 'Portfolio bilingüe para un artista visual, con galería de obras y filtros.',
     image: esau,
     stack: ['Astro', 'Tailwind CSS', 'GSAP'],
     live: 'https://esau-donado-artist.vercel.app/',
+    repo: 'https://github.com/bryancastanosansegundo5/EsauDonadoArtist',
   },
   {
     name: 'Nexo Device Hub',

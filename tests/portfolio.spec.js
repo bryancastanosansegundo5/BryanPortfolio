@@ -23,7 +23,7 @@ for (const viewport of [
       expect(second.x + second.width).toBeLessThanOrEqual(viewport.width)
     }
     await expect(page.getByText('Inteligencia Artificial y Big Data', { exact: false }).first()).toBeAttached()
-    await expect(page.locator('.project-card')).toHaveCount(6)
+    await expect(page.locator('.project-card')).toHaveCount(7)
     await expect(page.locator('.project-card').nth(2)).toContainText('MySQL')
     await expect(page.locator('.project-card').nth(3)).toContainText('Spring AI')
     await expect(page.locator('#inicio').getByRole('link', { name: /Descargar CV/ })).toHaveAttribute('href', /\.pdf(?:\?|$)/)
@@ -93,11 +93,11 @@ test('language selector translates the portfolio and switches back', async ({ pa
   await expect(page.getByRole('heading', { name: 'Trabajo seleccionado' })).toBeAttached()
 })
 
-test('private projects do not expose repository links', async ({ page }) => {
+test('project links point to the right places', async ({ page }) => {
   await page.goto('/')
   const artist = page.locator('.project-card').filter({ has: page.getByRole('heading', { name: 'Esaú Donado' }) })
   const device = page.locator('.project-card').filter({ has: page.getByRole('heading', { name: 'Nexo Device Hub' }) })
   await expect(artist.getByRole('link', { name: /Ver proyecto/ })).toHaveAttribute('href', 'https://esau-donado-artist.vercel.app/')
-  await expect(artist.getByRole('link', { name: /Código/ })).toHaveCount(0)
+  await expect(artist.getByRole('link', { name: /Código/ })).toHaveAttribute('href', 'https://github.com/bryancastanosansegundo5/EsauDonadoArtist')
   await expect(device.locator('a')).toHaveCount(0)
 })

@@ -16,7 +16,7 @@
 html { scroll-behavior: smooth; }
 body { min-width: 320px; margin: 0; }
 ::selection { background: var(--color-accent); color: var(--color-ink); }
-.shell { width: min(100% - 2.5rem, 1680px); margin-inline: auto; }
+.shell { width: min(100% - 2.5rem, 1280px); margin-inline: auto; }
 .skip-link { position: fixed; top: -100px; left: 1rem; z-index: 60; background: var(--color-accent); color: var(--color-ink); padding: .7rem 1rem; }
 .skip-link:focus { top: 1rem; }
 a, button { -webkit-tap-highlight-color: transparent; }
@@ -35,8 +35,6 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--color-accent); 
 .hero-actions a:first-child { grid-column: 1 / -1; }
 .portrait-frame { border-radius: 50%; }
 .hero-photo { -webkit-mask-image: radial-gradient(circle closest-side, #000 58%, transparent 100%); mask-image: radial-gradient(circle closest-side, #000 58%, transparent 100%); }
-.portrait-availability { position: absolute; inset: 0; width: 100%; height: 100%; fill: var(--color-ink); font-family: var(--font-sans); font-size: 5px; font-weight: 700; letter-spacing: .45px; pointer-events: none; }
-.portrait-availability--text { top: 2px; }
 .action-primary { transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease, background-color .35s ease; }
 .action-secondary { background-image: linear-gradient(rgba(217,149,120,.13), rgba(217,149,120,.13)); background-position: bottom; background-repeat: no-repeat; background-size: 100% 0; transition: background-size .35s cubic-bezier(.2,.8,.2,1), border-color .35s ease, color .35s ease, transform .35s ease; }
 .text-link { position: relative; transition: color .25s ease; }
@@ -79,11 +77,10 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--color-accent); 
 }
 @media (min-width: 640px) {
   .hero-picture { width: min(48vw, 350px); }
-  .portrait-availability--text { top: 10px; }
   .hero-actions { display: flex; flex-wrap: wrap; }
   .hero-actions a:first-child { grid-column: auto; }
 }
-@media (min-width: 768px) { .shell { width: min(100% - 5rem, 1680px); } }
+@media (min-width: 768px) { .shell { width: min(100% - 5rem, 1280px); } }
 @media (min-width: 1024px) {
   .hero-layout { grid-template-columns: minmax(0, 1.15fr) minmax(340px, .85fr); grid-template-areas: "title portrait" "details portrait"; column-gap: clamp(3rem, 5vw, 6rem); row-gap: 1.75rem; }
   .hero-picture { width: 100%; max-width: 520px; justify-self: end; align-self: center; }
