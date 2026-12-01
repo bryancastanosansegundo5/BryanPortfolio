@@ -42,6 +42,8 @@ export const english = {
   "Aplicación de escritorio": "Desktop application",
   "Prototipo de escritorio para reunir periféricos, gestionar perfiles locales y consultar el estado de los dispositivos desde un único panel.": "A desktop prototype for bringing peripherals together, managing local profiles and viewing device status in one place.",
   "Tienda online con gestión de productos y un asistente de IA integrado en la experiencia de compra.": "An online store with product management and an AI assistant integrated into the shopping experience.",
+  "Aplicación web": "Web application",
+  "Creador de plantillas de fútbol que sugiere onces según química, presupuesto y una nota propia, con una extensión de navegador para importar tu club.": "A football squad builder that suggests line-ups by chemistry, budget and a custom rating, with a browser extension to import your club.",
   "Pelotas Saltarinas": "Bouncing Balls",
   "Experimento de animación": "Animation experiment",
   "CRUD de Usuarios": "User CRUD",

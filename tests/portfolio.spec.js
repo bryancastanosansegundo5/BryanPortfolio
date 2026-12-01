@@ -23,9 +23,9 @@ for (const viewport of [
       expect(second.x + second.width).toBeLessThanOrEqual(viewport.width)
     }
     await expect(page.getByText('Inteligencia Artificial y Big Data', { exact: false }).first()).toBeAttached()
-    await expect(page.locator('.project-card')).toHaveCount(7)
+    await expect(page.locator('.project-card')).toHaveCount(8)
     await expect(page.locator('.project-card').nth(2)).toContainText('MySQL')
-    await expect(page.locator('.project-card').nth(3)).toContainText('Spring AI')
+    await expect(page.locator('.project-card').nth(4)).toContainText('Spring AI')
     await expect(page.locator('#inicio').getByRole('link', { name: /Descargar CV/ })).toHaveAttribute('href', /\.pdf(?:\?|$)/)
     await expect(page.locator('#inicio').getByRole('link', { name: /LinkedIn/ })).toBeVisible()
     await expect(page.locator('#inicio').getByRole('link', { name: /GitHub/ })).toBeVisible()

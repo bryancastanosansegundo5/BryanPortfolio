@@ -5,6 +5,7 @@ import bc from './assets/images/BCcomponentes.webp'
 import esau from './assets/images/EsauDonado.webp'
 import deviceHub from './assets/images/DeviceHub.png'
 import listaCompra from './assets/images/ListaCompra.webp'
+import miPlantilla from './assets/images/MiPlantilla.webp'
 
 export const projects = [
   {
@@ -66,6 +67,14 @@ export const projects = [
     description: 'Prototipo de escritorio para reunir periféricos, gestionar perfiles locales y consultar el estado de los dispositivos desde un único panel.',
     image: deviceHub,
     stack: ['C#', 'WPF', '.NET'],
+  },
+  {
+    name: 'MiPlantilla',
+    type: 'Aplicación web',
+    description: 'Creador de plantillas de fútbol que sugiere onces según química, presupuesto y una nota propia, con una extensión de navegador para importar tu club.',
+    image: miPlantilla,
+    stack: ['React', 'Tailwind CSS', 'GSAP'],
+    live: 'https://futsite.bryancas.qzz.io/',
   },
 ]
 
