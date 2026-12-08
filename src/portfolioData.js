@@ -31,7 +31,7 @@ export const projects = [
     description: 'Organización de entrenamientos, ejercicios y sesiones en una interfaz pensada para usarla a diario.',
     image: pesapp,
     stack: ['React', 'Tailwind CSS', 'Java', 'Spring Boot', 'MySQL'],
-    live: 'https://pesapp.bryancas.com/',
+    live: 'https://pesapp.bryancas.qzz.io/',
     repo: 'https://github.com/bryancastanosansegundo5/PesAppFrontEnd',
   },
   {
