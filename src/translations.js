@@ -44,6 +44,8 @@ export const english = {
   "Tienda online con gestión de productos y un asistente de IA integrado en la experiencia de compra.": "An online store with product management and an AI assistant integrated into the shopping experience.",
   "Aplicación web": "Web application",
   "Creador de plantillas de fútbol que sugiere onces según química, presupuesto y una nota propia, con una extensión de navegador para importar tu club.": "A football squad builder that suggests line-ups by chemistry, budget and a custom rating, with a browser extension to import your club.",
+  "Reúne en un solo sitio todos tus chats de Claude Code y Codex y te deja seguir conversando con ambos agentes desde una única ventana.": "Brings all your Claude Code and Codex chats together in one place, so you can keep talking to both agents from a single window.",
+  "Programa el mismo vídeo corto en Instagram, TikTok y YouTube a la vez, arrastrando cada reel a su día y hora en un calendario.": "Schedules the same short video on Instagram, TikTok and YouTube at once, by dragging each reel to its day and time on a calendar.",
   "Pelotas Saltarinas": "Bouncing Balls",
   "Experimento de animación": "Animation experiment",
   "CRUD de Usuarios": "User CRUD",

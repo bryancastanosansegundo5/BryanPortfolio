@@ -6,6 +6,8 @@ import esau from './assets/images/EsauDonado.webp'
 import deviceHub from './assets/images/DeviceHub.png'
 import listaCompra from './assets/images/ListaCompra.webp'
 import miPlantilla from './assets/images/MiPlantilla.webp'
+import checkAgent from './assets/images/CheckAgent.webp'
+import publicadorReels from './assets/images/PublicadorReels.webp'
 
 export const projects = [
   {
@@ -75,6 +77,22 @@ export const projects = [
     image: miPlantilla,
     stack: ['React', 'Tailwind CSS', 'GSAP'],
     live: 'https://futsite.bryancas.qzz.io/',
+  },
+  {
+    name: 'CheckAgent',
+    type: 'Aplicación de escritorio',
+    description: 'Reúne en un solo sitio todos tus chats de Claude Code y Codex y te deja seguir conversando con ambos agentes desde una única ventana.',
+    image: checkAgent,
+    stack: ['Electron', 'React', 'TypeScript'],
+    repo: 'https://github.com/bryancastanosansegundo5/CheckAgent',
+  },
+  {
+    name: 'Publicador de Reels',
+    type: 'Aplicación de escritorio',
+    description: 'Programa el mismo vídeo corto en Instagram, TikTok y YouTube a la vez, arrastrando cada reel a su día y hora en un calendario.',
+    image: publicadorReels,
+    stack: ['Electron', 'React', 'TypeScript'],
+    repo: 'https://github.com/bryancastanosansegundo5/MultiPublicacionRRSS',
   },
 ]
 

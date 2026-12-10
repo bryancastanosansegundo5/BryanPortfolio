@@ -23,7 +23,7 @@ for (const viewport of [
       expect(second.x + second.width).toBeLessThanOrEqual(viewport.width)
     }
     await expect(page.getByText('Inteligencia Artificial y Big Data', { exact: false }).first()).toBeAttached()
-    await expect(page.locator('.project-card')).toHaveCount(8)
+    await expect(page.locator('.project-card')).toHaveCount(10)
     await expect(page.locator('.project-card').nth(2)).toContainText('MySQL')
     await expect(page.locator('.project-card').nth(4)).toContainText('Spring AI')
     await expect(page.locator('#inicio').getByRole('link', { name: /Descargar CV/ })).toHaveAttribute('href', /\.pdf(?:\?|$)/)
@@ -84,7 +84,7 @@ test('language selector translates the portfolio and switches back', async ({ pa
   await expect(page.locator('html')).toHaveAttribute('lang', 'en')
   await expect(page.getByRole('heading', { name: 'Selected work' })).toBeAttached()
   await expect(page.getByRole('heading', { name: 'Development with artificial intelligence' })).toBeAttached()
-  await expect(page.getByText('Desktop application')).toBeAttached()
+  await expect(page.getByText('Desktop application').first()).toBeAttached()
   await expect(page.getByRole('link', { name: /Download CV \(Spanish\)/ }).first()).toBeAttached()
   await page.getByRole('button', { name: 'Open menu' }).click()
   await expect(page.getByRole('navigation', { name: 'Mobile navigation' })).toContainText('Education')
