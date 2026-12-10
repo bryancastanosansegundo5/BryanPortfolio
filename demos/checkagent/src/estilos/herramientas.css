@@ -1,0 +1,14 @@
+.fila-herramientas { display: flex; gap: 6px; margin: 8px 14px 0; }
+.fila-herramientas button { flex: 1; display: grid; place-items: center; height: 30px; border-radius: 9px; border: 1px solid var(--borde); background: transparent; color: var(--suave); cursor: pointer; }
+.fila-herramientas button:hover { color: var(--texto); background: var(--superficie-2); }
+.accion.dictar { background: transparent; color: var(--suave); border: 1px solid var(--borde); }
+.accion.dictar:hover { color: var(--texto); background: var(--superficie-2); }
+.app.sin-lateral { grid-template-columns: 1fr; }
+.app.sin-lateral > .lateral { display: none; }
+.ver-lateral, .salir { flex: none; align-self: center; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; color: var(--tenue); -webkit-app-region: no-drag; }
+.ver-lateral:hover { color: var(--texto); background: var(--superficie-2); }
+.pestanas-der { margin-left: auto; align-self: center; display: flex; gap: 2px; }
+.ver-lateral.derecho svg { transform: scaleX(-1); }
+.ver-lateral.activo { color: var(--texto); }
+.salir { font-size: 20px; line-height: 1; }
+.salir:hover { background: #e5484d; color: #fff; }

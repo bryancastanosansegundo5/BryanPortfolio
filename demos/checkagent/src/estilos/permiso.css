@@ -1,0 +1,13 @@
+.permiso { margin: 12px 0; padding: 12px 14px; border: 1px solid var(--borde); border-left: 3px solid #f0a64a; border-radius: 12px; background: rgba(240, 166, 74, .07); }
+.permiso-cabeza { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+.permiso-cabeza span { color: var(--tenue); margin-left: auto; font-family: ui-monospace, monospace; font-size: 12px; }
+.permiso pre { margin: 8px 0; padding: 8px 10px; max-height: 160px; overflow: auto; white-space: pre-wrap; word-break: break-word; border-radius: 8px; background: rgba(0, 0, 0, .25); font-size: 12px; }
+.permiso-botones { display: flex; justify-content: flex-end; gap: 8px; }
+.permiso-botones button { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--borde); background: transparent; color: inherit; cursor: pointer; }
+.permiso-botones .primario { background: var(--acento, #6c8cff); border-color: transparent; color: #fff; }
+.permiso kbd { font-size: 10px; opacity: .7; }
+.boton-continuar { white-space: nowrap; flex-shrink: 0; display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 8px; border: 1px solid var(--borde); background: transparent; color: var(--tenue); font-size: 12px; cursor: pointer; }
+.boton-continuar:hover { color: inherit; background: rgba(255, 255, 255, .06); }
+.pensamiento { margin: 8px 0; color: var(--tenue); font-size: 13px; }
+.pensamiento summary { cursor: pointer; }
+.pensamiento > div { margin-top: 6px; padding-left: 10px; border-left: 2px solid var(--borde); white-space: pre-wrap; }

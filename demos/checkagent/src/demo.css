@@ -1,0 +1,6 @@
+:root { --demo-alto: 28px; }
+#raiz { margin-top: var(--demo-alto); height: calc(100% - var(--demo-alto)); }
+.demo-banner { position: fixed; inset: 0 0 auto 0; height: var(--demo-alto); z-index: 99999; display: flex; align-items: center; justify-content: center; padding: 0 12px; background: #151826; color: #9aa2bd; border-bottom: 1px solid #232838; font: 12px/1.2 system-ui, sans-serif; text-align: center; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.demo-banner a { color: #a99cff; margin-left: 6px; text-decoration: underline; }
+.demo-aviso { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 99999; background: #151826; color: #e6e8f2; border: 1px solid #3a3f5a; border-radius: 8px; padding: 8px 14px; font: 13px system-ui, sans-serif; box-shadow: 0 6px 24px #0008; }
+@media (max-width: 900px) { .demo-banner { white-space: normal; font-size: 11px; } :root { --demo-alto: 44px; } }

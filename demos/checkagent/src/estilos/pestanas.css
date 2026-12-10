@@ -1,0 +1,5 @@
+/* Pestañas pequeñas compartidas (Buscador y GestorExtensiones). */
+.pestanas-g { display: flex; gap: 4px; flex-wrap: wrap; }
+.pestanas-g button { padding: 5px 11px; border-radius: 16px; font-size: 12px; color: var(--tenue); border: 1px solid transparent; transition: .2s; }
+.pestanas-g button:hover { color: var(--texto); }
+.pestanas-g button.activo { color: var(--texto); background: var(--superficie-2); border-color: #3a4258; }

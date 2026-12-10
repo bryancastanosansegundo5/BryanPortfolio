@@ -216,7 +216,7 @@ function App() {
               </div>
               <p className="mt-4 max-w-[48ch] text-sm leading-relaxed text-muted">{t(project.description)}</p>
               <div className="mt-6 flex flex-wrap items-center gap-2">{project.stack.map((tech) => <span key={tech} className="tech-tag border border-line px-3 py-1.5 text-[11px] text-cream/75">{tech}</span>)}</div>
-              {(project.live || project.repo) && <div className="mt-6 flex items-center gap-6 text-sm">{project.live && <a className="text-link group font-medium text-accent" href={project.live} target="_blank" rel="noreferrer">{t("Ver proyecto")} <Arrow diagonal /></a>}{project.repo && <a className="text-link group text-muted hover:text-cream" href={project.repo} target="_blank" rel="noreferrer">{t("Código")} <Arrow diagonal /></a>}</div>}
+              {(project.live || project.demo || project.repo) && <div className="mt-6 flex items-center gap-6 text-sm">{project.live && <a className="text-link group font-medium text-accent" href={project.live} target="_blank" rel="noreferrer">{t("Ver proyecto")} <Arrow diagonal /></a>}{project.demo && <a className="text-link group font-medium text-accent" href={project.demo} target="_blank" rel="noreferrer">{t("Demo web")} <Arrow diagonal /></a>}{project.repo && <a className="text-link group text-muted hover:text-cream" href={project.repo} target="_blank" rel="noreferrer">{t("Código")} <Arrow diagonal /></a>}</div>}
             </article>})}
           </div>
           <div className="reveal mt-32 border-t border-line pt-6 md:mt-44">

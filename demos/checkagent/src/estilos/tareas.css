@@ -1,0 +1,19 @@
+.modal.tareas { width: min(720px, 94vw); }
+.tarea-fila > div { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.tarea-fila.pausada > div { opacity: .55; }
+.tarea-fila .papelera { font-size: 11px; }
+.tarea-ok { color: var(--ok) !important; }
+.tarea-mal { color: var(--mal) !important; }
+.form-tarea { overflow-y: auto; padding-right: 4px; }
+.form-tarea h4 { font-size: 14px; }
+.form-tarea .gestor-acciones { flex-wrap: wrap; }
+.form-tarea .gestor-acciones > input { flex: 1; min-width: 0; padding: 8px 10px; border-radius: 9px; border: 1px solid var(--borde-2); background: var(--fondo); font-size: 13px; cursor: pointer; }
+.form-tarea select, .form-tarea input[type="time"], .form-tarea input[type="datetime-local"], .form-tarea input[type="number"] {
+  padding: 7px 9px; border-radius: 9px; border: 1px solid var(--borde-2); background: var(--fondo); color: var(--texto); font-size: 13px; color-scheme: dark;
+}
+.form-tarea input[type="number"] { width: 70px; }
+.form-tarea .gestor-acciones button.activo, .tarea-dias button.activo { background: var(--superficie-2); border-color: #3a4258; }
+.tarea-check { display: flex; align-items: center; gap: 7px; font-size: 12.5px; color: var(--suave); }
+.tarea-check input[type="checkbox"] { accent-color: var(--claude); }
+.tarea-dias button { border-color: var(--borde-2); width: 34px; padding: 6px 0; text-align: center; }
+.form-tarea input[type="checkbox"] { padding: 0; width: auto; }

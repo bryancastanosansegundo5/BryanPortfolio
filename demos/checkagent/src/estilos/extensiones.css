@@ -1,0 +1,12 @@
+.modal.extensiones { width: min(720px, 94vw); height: 78vh; }
+.ext-barra { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.ext-anadir { position: relative; }
+.ext-anadir > button { display: flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 9px; font-size: 13px; border: 1px solid var(--borde-2); color: var(--texto); }
+.ext-anadir > button:hover { background: var(--superficie-2); }
+.ext-menu { position: absolute; right: 0; top: calc(100% + 4px); z-index: 2; min-width: 190px; padding: 4px; border-radius: 10px; background: var(--superficie); border: 1px solid var(--borde-2); box-shadow: 0 12px 30px #000a; }
+.ext-menu button { width: 100%; text-align: left; padding: 7px 10px; border-radius: 7px; font-size: 13px; color: var(--texto); }
+.ext-menu button:hover { background: var(--superficie-2); }
+.ext-salida { font: 12px var(--mono); color: var(--suave); white-space: pre-wrap; max-height: 120px; overflow: auto; }
+.extensiones .gestor-lista { flex: 1; }
+.extensiones .skill-fila > svg { flex: none; color: var(--tenue); }
+.extensiones .origen { max-width: 130px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-transform: none; }

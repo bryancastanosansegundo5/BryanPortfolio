@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- «A» de CheckAgent cuyo travesaño es un check: coral (Claude) → violeta → azul (Codex). -->
+  <defs>
+    <linearGradient id="fondo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1a1e2a"/>
+      <stop offset="1" stop-color="#0b0d12"/>
+    </linearGradient>
+    <linearGradient id="marca" gradientUnits="userSpaceOnUse" x1="130" y1="330" x2="390" y2="230">
+      <stop offset="0" stop-color="#e8845c"/>
+      <stop offset=".5" stop-color="#c46bff"/>
+      <stop offset="1" stop-color="#6f9bff"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="url(#fondo)"/>
+  <rect x="3" y="3" width="506" height="506" rx="113" fill="none" stroke="#ffffff" stroke-opacity=".08" stroke-width="6"/>
+  <path d="M138 404 L256 108 L374 404" stroke="url(#marca)" stroke-width="52" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M176 298 L226 346 L338 216" stroke="#11141c" stroke-width="80" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M176 298 L226 346 L338 216" stroke="url(#marca)" stroke-width="44" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</svg>

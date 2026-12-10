@@ -42,6 +42,7 @@ export const projects = [
     description: 'Los chats de Claude Code y Codex quedan repartidos entre herramientas. Una app que los reúne y te deja seguir conversando con ambos agentes desde una sola ventana.',
     image: checkAgent,
     stack: ['Electron', 'React', 'TypeScript'],
+    demo: '/demos/checkagent/index.html',
     repo: 'https://github.com/bryancastanosansegundo5/CheckAgent',
   },
   {
@@ -50,6 +51,7 @@ export const projects = [
     description: 'Publicar a mano el mismo reel en Instagram, TikTok y YouTube es repetitivo. Programa el vídeo en las tres a la vez, arrastrándolo a su día y hora en un calendario.',
     image: publicadorReels,
     stack: ['Electron', 'React', 'TypeScript'],
+    demo: '/demos/publicador/index.html',
     repo: 'https://github.com/bryancastanosansegundo5/MultiPublicacionRRSS',
   },
   {

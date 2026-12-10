@@ -1,0 +1,134 @@
+.commit-rapido { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.commit-rapido input { flex: 1; min-width: 0; padding: 5px 9px; border-radius: 8px; border: 1px solid var(--borde-2); background: var(--superficie-2); color: var(--texto); font-size: 12px; }
+.commit-rapido input:focus { outline: none; border-color: #c46bff88; }
+.commit-rapido button { padding: 5px 11px; border-radius: 8px; font-size: 12px; color: var(--texto); border: 1px solid var(--borde-2); background: var(--superficie-2); }
+.commit-rapido button:hover:not(:disabled) { border-color: #c46bff77; }
+.commit-rapido button:disabled { opacity: .4; }
+.commit-rapido small { flex-basis: 100%; font-size: 11px; }
+.commit-rapido small.ok { color: var(--ok, #5fd39b); }
+.commit-rapido small.mal { color: var(--mal); white-space: pre-wrap; }
+
+/* Botón flotante «Ir al final» de la conversación */
+.conversacion { position: relative; }
+.ir-al-final { position: absolute; left: 50%; top: -42px; translate: -50% 0; z-index: 12; display: inline-flex; align-items: center; gap: 6px; padding: 6px 13px; border-radius: 20px; font-size: 12px; color: var(--texto); border: 1px solid var(--borde-2); background: var(--superficie-2); box-shadow: 0 8px 24px -8px rgba(0, 0, 0, .6); animation: ir-al-final-entrar .25s cubic-bezier(.19, 1, .22, 1) both; }
+.ir-al-final svg { transform: rotate(90deg); }
+.ir-al-final:hover { border-color: #c46bff77; }
+@keyframes ir-al-final-entrar { from { opacity: 0; translate: -50% 8px; } }
+/* Los mensajes fuera de pantalla no se pintan (chats largos); los últimos se excluyen por el streaming. */
+.columna > .mensaje:not(:nth-last-child(-n+4)) { content-visibility: auto; contain-intrinsic-size: auto 120px; }
+input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 2px solid #c46bff88; outline-offset: 1px; }
+
+/* View Transitions: fundido corto al cambiar de chat */
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .18s; animation-timing-function: ease-out; }
+
+.interruptor:disabled { opacity: .45; cursor: default; }
+.compositor textarea:focus-visible, .compositor input:focus-visible { outline: none; }
+
+/* Menús largos (p. ej. modelos): scroll propio. Los que tienen submenús no, para no recortarlos. */
+.menu-contextual > .menu:not(:has(.menu)) { max-height: calc(100vh - 24px); overflow-y: auto; overscroll-behavior: contain; }
+
+/* La cabecera (backdrop-filter = contexto propio) debe quedar por encima de los mensajes para que «Continuar» se vea. */
+.cabecera { position: relative; z-index: 20; }
+
+/* «Reducir movimiento»: sin desplazamientos ni giros, pero los indicadores de estado siguen latiendo con un fundido lento para saber que algo trabaja. */
+@keyframes latido-suave { 50% { opacity: .35; } }
+@media (prefers-reduced-motion: reduce) {
+  .pensando span, .pulso, .esqueleto, .cargando-chat span { animation: latido-suave 1.6s ease-in-out infinite !important; }
+}
+
+/* Selección de un mensaje: píldora oscura y cuadro de cita */
+.citar-flotante { position: fixed; z-index: 150; translate: -50% -100%; display: flex; animation: ir-al-final-entrar .15s ease-out both; }
+.citar-flotante[data-modo='pildora'] { gap: 2px; padding: 3px; border-radius: 12px; background: #0b0b0e; border: 1px solid var(--borde-2); box-shadow: 0 8px 24px -8px rgba(0, 0, 0, .8); }
+.citar-flotante[data-modo='pildora'] button { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 9px; font-size: 12.5px; color: var(--texto); white-space: nowrap; }
+.citar-flotante[data-modo='pildora'] button:hover { background: var(--superficie-2); }
+.citar-flotante[data-modo='cita'] { translate: -50% 0; flex-direction: column; gap: 8px; width: 320px; padding: 10px; border-radius: 14px; background: var(--superficie); border: 1px solid var(--borde-2); box-shadow: 0 16px 40px -10px rgba(0, 0, 0, .8); }
+.citar-flotante blockquote, .cl-usuario blockquote { margin: 0; padding: 2px 0 2px 10px; font-size: 12px; color: var(--tenue); border-left: 3px solid var(--borde-2); white-space: pre-wrap; max-height: 70px; overflow: hidden; }
+.citar-flotante[data-modo='cita'] > div { display: flex; gap: 6px; align-items: flex-end; }
+.citar-flotante textarea { flex: 1; resize: none; font-size: 13px; }
+.citar-flotante .accion, .pl-compositor .accion { padding: 6px 9px; border-radius: 9px; background: var(--superficie-2); border: 1px solid var(--borde-2); }
+.citar-flotante .accion:disabled, .pl-compositor .accion:disabled { opacity: .4; }
+
+/* Ficha de cita sobre el compositor (principal y chat lateral) */
+.chip-cita { display: flex; align-items: center; gap: 7px; margin: 0 0 6px; padding: 5px 8px; border-radius: 9px; background: var(--superficie-2); border: 1px solid var(--borde); font-size: 12px; color: var(--tenue); min-width: 0; }
+.chip-cita i { flex: 1; min-width: 0; font-style: normal; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chip-cita b { font-weight: 500; font-size: 11px; color: var(--texto); }
+.chip-cita button { color: var(--tenue); font-size: 15px; line-height: 1; }
+
+/* Chat secundario: panel acoplado a la derecha */
+.panel-lateral { width: var(--w-chatlat, 360px); flex: none; display: flex; flex-direction: column; border-left: 1px solid var(--borde); background: var(--panel); min-height: 0; }
+.pl-pestanas { position: relative; display: flex; align-items: center; gap: 4px; padding: 6px 8px; border-bottom: 1px solid var(--borde); }
+.pl-lista { display: flex; gap: 4px; flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.pl-lista span { display: inline-flex; align-items: center; gap: 4px; flex: none; max-width: 170px; padding: 4px 6px 4px 10px; border-radius: 8px; font-size: 12.5px; color: var(--tenue); cursor: pointer; }
+.pl-lista span.sel { background: var(--superficie-2); color: var(--texto); }
+.pl-lista b { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pl-lista button, .pl-acciones button { color: var(--tenue); padding: 3px 6px; border-radius: 6px; font-size: 15px; line-height: 1; }
+.pl-lista button:hover, .pl-acciones button:hover { background: var(--superficie-2); color: var(--texto); }
+.pl-acciones { display: flex; flex: none; }
+.pl-historial { position: absolute; top: 100%; right: 8px; left: 8px; z-index: 20; max-height: 300px; overflow-y: auto; padding: 4px; border-radius: 12px; background: var(--superficie); border: 1px solid var(--borde-2); box-shadow: 0 16px 40px -10px rgba(0, 0, 0, .8); }
+.pl-historial p { margin: 0; padding: 10px; font-size: 12.5px; color: var(--tenue); }
+.pl-historial > div { display: flex; align-items: center; border-radius: 8px; }
+.pl-historial > div:hover, .pl-historial > div.sel { background: var(--superficie-2); }
+.pl-historial .abrir { flex: 1; min-width: 0; text-align: left; padding: 7px 10px; display: flex; flex-direction: column; gap: 2px; }
+.pl-historial .abrir b { font-weight: 500; font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pl-historial .abrir span { font-size: 11px; color: var(--tenue); }
+.pl-historial .borrar { padding: 7px 9px; color: var(--tenue); }
+.pl-historial .borrar:hover { color: #ff6b6b; }
+.cl-turnos { flex: 1; min-height: 60px; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 12px; font-size: 13px; }
+.cl-vacio { margin: auto; color: var(--tenue); font-size: 13px; }
+.cl-usuario { align-self: flex-end; max-width: 90%; display: flex; flex-direction: column; gap: 6px; padding: 8px 12px; border-radius: 14px; background: var(--superficie-2); }
+.cl-usuario p { margin: 0; white-space: pre-wrap; }
+.cl-usuario blockquote small { display: block; font-size: 10.5px; text-transform: uppercase; letter-spacing: .04em; margin-bottom: 2px; }
+.cl-pensando em { font-style: normal; font-size: 12px; color: var(--tenue); margin-left: 4px; }
+.pl-compositor { padding: 10px 12px 12px; border-top: 1px solid var(--borde); }
+.pl-compositor > div { display: flex; gap: 8px; align-items: flex-end; padding: 8px 8px 8px 12px; border-radius: 14px; background: var(--superficie); border: 1px solid var(--borde-2); transition: border-color .15s; }
+.pl-compositor > div:focus-within { border-color: #c46bff88; }
+.pl-compositor textarea { flex: 1; min-width: 0; resize: none; font-size: 13.5px; line-height: 1.5; max-height: 140px; padding: 4px 0; outline: none !important; }
+.pl-compositor .accion { flex: none; display: grid; place-items: center; width: 30px; height: 30px; padding: 0; border-radius: 9px; }
+.pl-compositor .chip-cita { margin: 0 0 8px; }
+
+/* Aviso de actualización pendiente, junto a la versión */
+.boton-actualizar { position: fixed; right: 52px; bottom: 3px; z-index: 5; display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 20px; font-size: 11px; color: #9be8b0; border: 1px solid #5cc97a66; background: #5cc97a14; }
+.boton-actualizar:hover { background: #5cc97a2b; }
+.boton-actualizar.ocupado { opacity: .7; cursor: progress; }
+
+/* Botón «+» del compositor y su menú de tarjetas */
+.menu-opciones { position: relative; flex: none; }
+.opciones-boton { position: relative; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; color: var(--tenue); border: 1px solid var(--borde-2); transition: color .2s, border-color .2s, background .2s; }
+.opciones-boton:hover, .opciones-boton.abierto { color: var(--texto); background: var(--superficie-2); }
+.opciones-boton svg { transition: rotate .25s cubic-bezier(.19, 1, .22, 1); }
+.opciones-boton.abierto svg { rotate: 45deg; }
+.opciones-boton.con-activas { color: #d9a6ff; border-color: #c46bff77; }
+.opciones-boton b { position: absolute; top: -5px; right: -5px; min-width: 15px; height: 15px; padding: 0 4px; border-radius: 8px; display: grid; place-items: center; font-size: 9.5px; font-weight: 600; color: #fff; background: var(--acento); }
+.opciones-lista { position: absolute; bottom: calc(100% + 10px); left: 0; z-index: 60; display: flex; flex-direction: column; gap: 6px; }
+.opcion { display: flex; align-items: center; gap: 10px; width: 250px; padding: 8px 12px 8px 8px; border-radius: 12px; text-align: left; background: var(--superficie); background-clip: padding-box; border: 1px solid var(--borde-2); box-shadow: 0 10px 28px -10px rgba(0, 0, 0, .8); transition: border-color .15s, background .15s; }
+.opcion:hover:not(:disabled) { border-color: #c46bff77; }
+.opcion:disabled { cursor: default; }
+.opcion:disabled > * { opacity: .45; }
+.opcion.on { border-color: #c46bff; background: linear-gradient(#c46bff14, #c46bff14), var(--superficie); }
+.opcion-icono { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 9px; color: var(--tenue); border: 1px solid var(--borde-2); }
+.opcion.on .opcion-icono { color: #fff; background: var(--acento); border-color: transparent; }
+.opcion-texto { display: flex; flex-direction: column; min-width: 0; }
+.opcion-texto b { font-weight: 600; font-size: 12.5px; color: var(--texto); }
+.opcion-texto small { font-size: 11px; color: var(--tenue); white-space: normal; }
+.compositor { z-index: 10; }
+
+/* Chats laterales en el panel derecho */
+.lat-abrir { flex: 1; display: flex; align-items: center; gap: 6px; min-width: 0; text-align: left; color: inherit; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lat-abrir small { margin-left: auto; color: var(--tenue); }
+.fila-sub.sel { color: var(--texto); background: var(--superficie-2); }
+
+/* Alternar paneles: un solo botón por lado, siempre en el mismo sitio (plegado o no) */
+.toggle-panel { position: fixed; z-index: 110; }
+.toggle-panel.izq { left: 10px; top: 6px; }
+.toggle-panel.der { right: 174px; top: 6px; }
+.toggle-panel[aria-pressed='true'] { color: var(--texto); }
+.marca-app { padding-left: 40px; }
+.app.sin-lateral .pestanas { padding-left: 46px; }
+.panel-cab { flex: none; margin: -14px -12px 0; padding: 0 14px; height: 48px; display: flex; align-items: center; font: 600 13px var(--titulos); color: var(--tenue); border-bottom: 1px solid var(--borde); }
+.pie { position: relative; }
+.compositor:has(.opciones-lista) { z-index: 20; }
+/* La barra de arrastre deja libres los botones de panel (en Windows su zona de arrastre se comía los clics aunque fueran no-drag) */
+.barra-titulo { left: 46px; right: 212px; }
+.salir { color: var(--texto); }
+.salir svg { display: block; }
+.salir { padding: 0; }

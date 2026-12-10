@@ -101,3 +101,15 @@ test('project links point to the right places', async ({ page }) => {
   await expect(artist.getByRole('link', { name: /Código/ })).toHaveAttribute('href', 'https://github.com/bryancastanosansegundo5/EsauDonadoArtist')
   await expect(device.locator('a')).toHaveCount(0)
 })
+
+
+test('desktop project demos open with a clear notice', async ({ page }) => {
+  await page.goto('/')
+  for (const [name, path] of [['CheckAgent', 'checkagent'], ['Publicador de Reels', 'publicador']]) {
+    const card = page.locator('.project-card').filter({ has: page.getByRole('heading', { name, exact: true }) })
+    await expect(card.getByRole('link', { name: /Demo web/ })).toHaveAttribute('href', `/demos/${path}/index.html`)
+    await page.goto(`/demos/${path}/index.html`)
+    await expect(page.getByText(/demo.*web/i).first()).toBeVisible()
+    await page.goto('/')
+  }
+})

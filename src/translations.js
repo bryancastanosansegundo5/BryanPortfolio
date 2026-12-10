@@ -19,6 +19,7 @@ export const english = {
   "Descargar CV": "Download CV (Spanish)",
   "Trabajo seleccionado": "Selected work",
   "Ver proyecto": "View project",
+  "Demo web": "Web demo",
   "Código": "Code",
   "Más proyectos y experimentos": "More projects and experiments",
   "Ver GitHub": "View GitHub",
