@@ -198,13 +198,14 @@ function App() {
           <SectionHeading number="01" title={t("Trabajo seleccionado")} />
           <div className="mt-12 grid gap-x-8 gap-y-20 md:mt-20 md:grid-cols-2">
             {projects.map((project) => {
-              const Visual = project.live ? 'a' : 'div'
+              const projectUrl = project.live || project.demo
+              const Visual = projectUrl ? 'a' : 'div'
               return <article key={project.name} className="project-card reveal">
-              <Visual {...(project.live ? { href: project.live, target: '_blank', rel: 'noreferrer', 'aria-label': language === 'es' ? `Ver ${t(project.name)} en directo` : `View ${t(project.name)} live` } : {})} className="project-visual group block overflow-hidden border border-line bg-[#241d1c] p-2 sm:p-3">
+              <Visual {...(projectUrl ? { href: projectUrl, target: '_blank', rel: 'noreferrer', 'aria-label': language === 'es' ? `Ver ${t(project.name)} en directo` : `View ${t(project.name)} live` } : {})} className="project-visual group block overflow-hidden border border-line bg-[#241d1c] p-2 sm:p-3">
                 <div className="flex h-8 items-start justify-between gap-3 px-2">
                   <span className="flex gap-1.5 pt-1" aria-hidden="true"><i className="h-1.5 w-1.5 rounded-full bg-muted/60" /><i className="h-1.5 w-1.5 rounded-full bg-muted/60" /><i className="h-1.5 w-1.5 rounded-full bg-muted/60" /></span>
                   <span className="truncate font-mono text-[10px] text-muted">{t(project.name)}</span>
-                  {project.live && <span className="project-open text-base leading-none text-accent" aria-hidden="true">↗</span>}
+                  {projectUrl && <span className="project-open text-base leading-none text-accent" aria-hidden="true">↗</span>}
                 </div>
                 <div className="project-frame aspect-[16/9] overflow-hidden border border-line/70 bg-ink">
                   <img src={project.image} alt={language === 'es' ? `Captura del proyecto ${t(project.name)}` : `Screenshot of ${t(project.name)}`} loading="lazy" className="project-shot h-full w-full object-contain object-center" />
